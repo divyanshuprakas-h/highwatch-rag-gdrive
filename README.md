@@ -119,3 +119,7 @@ After editing `Policies/Refund_Policy.pdf`, renaming `IT_Security_SOP.txt` -> `S
 .venv/bin/pytest -v
 PYTHONPATH=. .venv/bin/python scripts/run_sample_eval.py
 ```
+
+## Demo Recording
+
+See [docs/demo.mp4](docs/demo.mp4) for a short screen recording of the FastAPI Swagger UI.
