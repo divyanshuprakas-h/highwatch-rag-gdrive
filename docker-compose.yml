@@ -1,0 +1,38 @@
+services:
+  opensearch:
+    image: opensearchproject/opensearch:2.18.0
+    container_name: highwatch-opensearch
+    environment:
+      - discovery.type=single-node
+      - DISABLE_SECURITY_PLUGIN=true
+      - OPENSEARCH_JAVA_OPTS=-Xms512m -Xmx512m
+    ports:
+      - "9200:9200"
+    volumes:
+      - opensearch_data:/usr/share/opensearch/data
+    healthcheck:
+      test: ["CMD-SHELL", "curl -s http://localhost:9200/_cluster/health | grep -qE '\"status\":\"(green|yellow)\"'"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  rag-api:
+    build: .
+    container_name: highwatch-rag-api
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      - VECTOR_STORE_BACKEND=opensearch
+      - OPENSEARCH_URL=http://opensearch:9200
+      - OLLAMA_BASE_URL=http://host.docker.internal:11434
+    depends_on:
+      opensearch:
+        condition: service_healthy
+    volumes:
+      - ./data:/app/data
+      - ./sample_data:/app/sample_data
+
+volumes:
+  opensearch_data:

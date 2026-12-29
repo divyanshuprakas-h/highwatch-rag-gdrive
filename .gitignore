@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+data/
+.env
+credentials.json
+token.json
+service-account.json
+*.egg-info/
+.DS_Store
